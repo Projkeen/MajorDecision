@@ -157,20 +157,12 @@ namespace MajorDecision.Web.Controllers
         }
 
         //[HttpGet, Authorize]
-        [HttpGet]
+        [HttpGet, Authorize(Roles = "Admin")]
         public async Task<IActionResult> LastQuestions()
         {
-            if (User.Identity.IsAuthenticated)
-            {
-                var questions = await _decisionService.GetLastQuestionsAsync();
-                return View(questions);
-            }
-            else
-            {
-                TempData["msg"] = "You must be loggin in";
-                return RedirectToAction("Login", "Authentication");
-            }
-        }        
+            var questions = await _decisionService.GetLastQuestionsAsync();
+            return View(questions);
+        }
     }
 }
 

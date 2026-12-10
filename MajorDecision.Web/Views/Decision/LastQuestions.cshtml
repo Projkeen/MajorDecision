@@ -1,4 +1,5 @@
-﻿@model List<string>
+﻿@using MajorDecision.Web.Models.ViewModels
+@model List<DecisionVM>
 
 @{
     ViewData["Title"] = "Last Questions";
@@ -28,7 +29,7 @@
         {
             <tr>               
                 <td>@i</td>
-                <td>@question</td>                
+                <td>@question.Question</td>                
             </tr>
             { i++; }
         }

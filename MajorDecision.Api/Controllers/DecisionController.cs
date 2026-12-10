@@ -42,6 +42,7 @@ namespace MajorDecision.Api.Controllers
             return Ok(new { result.Answer });
         }
 
+        [Authorize]
         [HttpGet("answerslogs")]
         public async Task<IActionResult> GetAllAnswers([FromQuery] int pageNumber, [FromQuery] string? searchString)
         {
@@ -123,12 +124,12 @@ namespace MajorDecision.Api.Controllers
             return value;
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpGet("last20questions")]
         public async Task<IActionResult> LastQuestions()
         {
             var questions = await _decisionService.GetLastQuestionsAsync();
-            return Ok(new {questions, Message = "Last 20 questions" });
+            return Ok(new {questions, Message = $"Last {questions.Count} questions" });
         }
     }    
 }

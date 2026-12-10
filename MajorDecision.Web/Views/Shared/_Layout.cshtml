@@ -48,10 +48,7 @@
                         </li>*@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="DiscussionPage" asp-action="DisplayPages">Discussion</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Decision" asp-action="LastQuestions">Last Questions</a>
-                        </li>
+                        </li>                        
                         @*  @if (User.Identity.IsAuthenticated)
                         {
                             var user = await userManager.GetUserAsync(User);
@@ -112,6 +109,9 @@
                                     {
                                         <li class="nav-item">
                                             <a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="DisplayUsers">Admin page</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="dropdown-item" asp-area="" asp-controller="Decision" asp-action="LastQuestions">Last Questions</a>
                                         </li>
                                     }
                                     <li class="nav-item">

@@ -160,9 +160,22 @@ namespace MajorDecision.Data.Services.Implementation
             return await _db.Decisions.Where(d => d.ApplicationUserId == userId).OrderByDescending(d => d.DateOfQuestion).ToListAsync();
         }
 
-        public async Task<List<string>> GetLastQuestionsAsync(int count = 20)
+        public async Task<List<DecisionVM>> GetLastQuestionsAsync(int count = 20)
         {
-            return await _db.Decisions.OrderByDescending(d => d.DateOfQuestion).Take(count).Select(d => d.Question).ToListAsync();
+            IQueryable<Decision> decisions = _db.Decisions.AsNoTracking();
+            decisions = decisions.OrderByDescending(d => d.DateOfQuestion).Take(count);
+            var response = decisions.Select(d => new DecisionVM
+            {
+                Id = d.Id,
+                Question = d.Question,
+                Answer = d.Answer,
+                DateOfQuestion = d.DateOfQuestion,
+                ApplicationUser = d.ApplicationUser,
+                ApplicationUserId = d.ApplicationUserId
+            });
+            return await response.ToListAsync();
+
+            //return await _db.Decisions.OrderByDescending(d => d.DateOfQuestion).Take(count).Select(d => d.Question).ToListAsync();
         }
     }
 }

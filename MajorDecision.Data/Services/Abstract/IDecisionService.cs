@@ -13,7 +13,7 @@ namespace MajorDecision.Data.Services.Abstract
         Task<int> DeleteAsync(IEnumerable<int> decisionIds, string userId);
         Task DeleteAllAsync(string userId);
         Task<List<Decision>> GetForDownloadAsync(string userId);
-        Task<List<string>> GetLastQuestionsAsync(int count = 20);
+        Task<List<DecisionVM>> GetLastQuestionsAsync(int count = 20);
 
     }
 }
