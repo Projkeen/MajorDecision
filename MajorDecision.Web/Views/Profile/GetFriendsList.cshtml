@@ -1,10 +1,22 @@
 ﻿@model List<MajorDecision.Web.Models.Entities.ApplicationUser>
 
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info" style="text-align:center">
+        @TempData["msg"]
+        <button type="button" class="btn btn-close" data-bs-dismiss="alert" style="float:right">
+            @* <span>&times;</span>*@
+        </button>
+
+    </div>
+}
+
 <table class="friends " style="text-align:center; margin-top: 50px" width="100%">
     <thead>
         <tr>
             <th>Name</th>
             <th>Username</th>
+            <th>Delete friend</th>
             <th>Chat</th>
         </tr>
     </thead>
@@ -14,6 +26,38 @@
             <tr>
                 <td width="40%">@friend.Name</td>
                 <td width="40%">@friend.UserName</td>
+                <td width="30%">
+                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteFriend">
+                        Delete friend
+                    </button>
+                    <div class="modal fade" id="deleteFriend" aria-labelledby="deleteFriendLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header" style="background-color:red">
+                                    <h4 class="modal-title" id="deleteFriendLabel">Delete Friend @friend.Name ?</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                        @* <span aria-hidden="true">&times;</span>*@
+                                    </button>
+                                </div>
+                                <form asp-controller="Profile" asp-action="DeleteFriend" asp-route-friendId="@friend.Id" method="post">
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-danger">Delete friend</button>
+                                        @*<a class="btn btn-secondary" href="/Profile/ManageProfile">Cancel</a>*@
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    @* <form asp-controller="Profile"
+                          asp-action="DeleteFriend"
+                          asp-route-friendId="@friend.Id"
+                          method="post">
+                        <button type="submit" class="btn btn-outline-danger">
+                            Delete friend
+                        </button>
+                    </form> *@
+                </td>
                 <td width="20%">
                     @*  <div class="w-100 btn-group" role="group">
                         <a asp-controller="Admin" asp-action="Manage" asp-route-id="@answers.Id" class="btn btn-outline-danger">Edit/Delete</a>
@@ -24,3 +68,4 @@
     </tbody>
 
 </table>
+

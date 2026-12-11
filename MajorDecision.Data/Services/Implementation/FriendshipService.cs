@@ -106,13 +106,13 @@ namespace MajorDecision.Data.Services.Implementation
                 return new(false, "No request");
 
             friendship.Statuses = Status.Accepted;
-            friendship.BecameFriendsDate = DateTime.Now;            
+            friendship.BecameFriendsDate = DateTime.Now;
 
             var receiver = await _userManager.FindByIdAsync(currentUserId);
             _db.Notifications.Add(new Notification
             {
                 ReceiverId = senderId,
-                SenderId = currentUserId,                
+                SenderId = currentUserId,
                 Message = $"User {receiver!.UserName} accepted your friend request",
                 CreatedAt = DateTime.Now,
                 IsRead = false,
@@ -150,6 +150,22 @@ namespace MajorDecision.Data.Services.Implementation
         {
             return await _db.Friends.Where(f => f.Statuses == Status.Accepted && (f.SenderId == userId || f.ReceiverId == userId))
                 .Select(f => f.SenderId == userId ? f.Receiver : f.Sender).ToListAsync();
+        }
+
+        public async Task<(bool Success, string Message)> DeleteFriendAsync(string currentUserId, string friendId)
+        {
+            var friendship = await _db.Friends.FirstOrDefaultAsync(f =>
+                (f.SenderId == currentUserId && f.ReceiverId == friendId) ||
+                (f.SenderId == friendId && f.ReceiverId == currentUserId));
+
+            if (friendship != null)
+            {
+                _db.Friends.Remove(friendship);
+                await _db.SaveChangesAsync();
+                return (true, "Friend deleted successfully");
+            }
+
+            return (false, "Friend not found");
         }
     }
 }

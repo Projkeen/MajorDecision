@@ -8,5 +8,6 @@ namespace MajorDecision.Data.Services.Abstract
         Task<(bool Success, string Message)> AcceptAsync(string currentUserId, string senderId);
         Task<(bool Success, string Message)> DeclineAsync(string currentUserId, string senderId);
         Task<List<ApplicationUser>> GetFriendsAsync(string userId);
+        Task<(bool Success, string Message)> DeleteFriendAsync(string currentUserId, string friendId);
     }
 }

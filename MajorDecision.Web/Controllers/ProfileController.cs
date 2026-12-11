@@ -181,5 +181,18 @@ namespace MajorDecision.Web.Controllers
             var friends = await _friendshipService.GetFriendsAsync(currentUserId);
             return View(friends);
         }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteFriend(string friendId)
+        {
+            var currentUserId = await CurrentUserIdAsync();
+            var (check, message) = await _friendshipService.DeleteFriendAsync(currentUserId, friendId);
+            TempData["msg"] = message;
+            if (check != true)
+            {
+                TempData["msg"] = message;
+            }
+            return RedirectToAction("GetFriendsList", "Profile");
+        }
     }
 }

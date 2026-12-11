@@ -157,5 +157,18 @@ namespace MajorDecision.Api.Controllers
                 return NotFound("Error");
             return Ok(new { friends, Message = $"Friends user's id: {currentUserId}" });
         }
+
+        [HttpDelete("delete-friend")]
+        public async Task<IActionResult> DeleteFriend(string friendId)
+        {
+            var currentUserId = await CurrentUserIdAsync();
+            var (check, message) = await _friendshipService.DeleteFriendAsync(currentUserId, friendId);
+            if (check != true)
+            {
+                return NotFound($"Friend with Id {friendId} not found");
+            }
+            //return NoContent();
+            return Ok(new { Message = $"{message}, id {friendId}" });
+        }
     }
 }
