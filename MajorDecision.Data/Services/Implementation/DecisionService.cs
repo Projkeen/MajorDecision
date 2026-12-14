@@ -15,11 +15,26 @@ namespace MajorDecision.Data.Services.Implementation
     {
         private readonly ApplicationDbContext _db;
         private readonly IFriendshipService _friendshipService;
+        private readonly IEnumerable<IAnswerStrategy> _answerStrategies;
 
-        public DecisionService(ApplicationDbContext db, IFriendshipService friendshipService)
+        public DecisionService(ApplicationDbContext db, IFriendshipService friendshipService, IEnumerable<IAnswerStrategy> answerStrategies)
         {
             _db = db;
             _friendshipService = friendshipService;
+            _answerStrategies = answerStrategies;
+        }
+
+        private IAnswerStrategy SelectStrategy(string name)
+        {
+            foreach (var strategy in _answerStrategies)
+            {
+                if (strategy.Type.Equals(name))
+                {
+                    return strategy;
+                }
+            }
+
+            return _answerStrategies.First(s => s.Type == "random");
         }
 
         public async Task<Decision> ShowAnswerAsync(string request, string lucky, ApplicationUser? currentUser)
@@ -32,21 +47,23 @@ namespace MajorDecision.Data.Services.Implementation
                 Question = request,
                 DateOfQuestion = DateTime.UtcNow
             };
-            if (lucky == "answer")
-            {
-                decision.Answer = await ShowAnswerFromDbAsync();
-            }
-            else
-            {
-                decision.Answer = ShowRandomAnswer(decision.Question);
-            }
+
+            decision.Answer = await SelectStrategy(lucky).GetAnswerAsync(decision.Question, currentUser);
+            //if (lucky == "answer")
+            //{
+            //    decision.Answer = await ShowAnswerFromDbAsync();
+            //}
+            //else
+            //{
+            //    decision.Answer = ShowRandomAnswer(decision.Question);
+            //}
             
             if (currentUser != null)
             {
                 decision.ApplicationUserId = currentUser.Id;
-                var answersWithAppUserId = _db.Decisions.Where(x => x.ApplicationUserId != null & x.ApplicationUserId != currentUser.Id).ToList();
-                var checkSameQuestions = answersWithAppUserId.Where(i => i.Question == decision.Question).ToList();
-                var questionsFromDiscussion = _db.DiscussionPages.Where(x => x.Question == decision.Question).ToList();
+                var answersWithAppUserId = _db.Decisions.Where(x => x.ApplicationUserId != null & x.ApplicationUserId != currentUser.Id);
+                var checkSameQuestions = answersWithAppUserId.Where(i => i.Question == decision.Question);
+                var questionsFromDiscussion = _db.DiscussionPages.Where(x => x.Question == decision.Question);
                 var findReceiverIds = checkSameQuestions.Select(i => i.ApplicationUserId).Distinct().ToList();
                 if (questionsFromDiscussion != null & questionsFromDiscussion.ToString().ToLower() == decision.Question.ToLower())
                 {

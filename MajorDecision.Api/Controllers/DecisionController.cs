@@ -39,7 +39,7 @@ namespace MajorDecision.Api.Controllers
                 user = null;
             }
             var result = await _decisionService.ShowAnswerAsync(request.Question, lucky, user);
-            return Ok(new { result.Answer });
+            return Ok(new { result.Question, result.ApplicationUser, result.DateOfQuestion,result.Answer });
         }
 
         [Authorize]

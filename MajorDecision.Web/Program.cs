@@ -24,7 +24,8 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFramework
 builder.Services.ConfigureApplicationCookie(options => options.LoginPath = "/Authentication/Login");
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>().AddScoped<IDecisionService, DecisionService>()
                 .AddScoped<IPageService, PageService>().AddScoped<INotificationService, NotificationService>().AddScoped<IFriendshipService, FriendshipService>()
-                .AddScoped<IProfileService, ProfileService>().AddScoped<IAdminService, AdminService>();
+                .AddScoped<IProfileService, ProfileService>().AddScoped<IAdminService, AdminService>().AddScoped<IAnswerStrategy, RandomAnswerStrategy>()
+                .AddScoped<IAnswerStrategy, AnswerFromDbStrategy>();
 // Default Password settings.
 builder.Services.Configure<IdentityOptions>(options =>
 {

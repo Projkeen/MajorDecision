@@ -87,7 +87,8 @@ builder.Services.AddAuthentication(options =>
 });
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>().AddScoped<IDecisionService, DecisionService>()
                 .AddScoped<IPageService, PageService>().AddScoped<INotificationService, NotificationService>().AddScoped<IFriendshipService, FriendshipService>()
-                .AddScoped<IProfileService, ProfileService>().AddScoped<IAdminService, AdminService>().AddScoped<ITokenService, TokenService>();
+                .AddScoped<IProfileService, ProfileService>().AddScoped<IAdminService, AdminService>().AddScoped<ITokenService, TokenService>()
+                .AddScoped<IAnswerStrategy, RandomAnswerStrategy>().AddScoped<IAnswerStrategy,AnswerFromDbStrategy>();
 
 var app = builder.Build();
 
